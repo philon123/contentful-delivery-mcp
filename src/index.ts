@@ -86,7 +86,9 @@ server.setRequestHandler(
     params: z
       .object({
         name: z.string(),
+        arguments: z.record(z.unknown()).optional(),
       })
+      .passthrough()
       .optional(),
   }),
   async (request) => {
